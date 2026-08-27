@@ -4,9 +4,7 @@ import numpy as np
 from pathlib import Path
 
 
-# ============================================================
-# PAGE CONFIGURATION
-# ============================================================
+
 
 st.set_page_config(
     page_title="AI Risk Manager",
@@ -16,9 +14,7 @@ st.set_page_config(
 )
 
 
-# ============================================================
-# PATHS
-# ============================================================
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -26,9 +22,6 @@ RESULTS_FILE = BASE_DIR / "data" / "transaction_risk_results.csv"
 TRANSACTIONS_FILE = BASE_DIR / "data" / "transactions.csv"
 
 
-# ============================================================
-# CUSTOM CSS
-# ============================================================
 
 st.markdown(
     """
@@ -107,9 +100,7 @@ st.markdown(
 )
 
 
-# ============================================================
-# LOAD DATA
-# ============================================================
+
 
 @st.cache_data
 def load_results():
@@ -169,9 +160,7 @@ if results is None:
 df = results.copy()
 
 
-# ============================================================
 # HELPER FUNCTIONS
-# ============================================================
 
 def first_existing_column(dataframe, columns):
 
@@ -242,9 +231,7 @@ probability_column = get_probability_column(df)
 prediction_column = get_prediction_column(df)
 
 
-# ============================================================
 # RISK LEVEL
-# ============================================================
 
 def calculate_risk_level(probability):
 
@@ -277,9 +264,7 @@ df["risk_level"] = df["risk_probability"].apply(
 )
 
 
-# ============================================================
 # HEADER
-# ============================================================
 
 st.markdown(
     '<div class="main-title">🛡️ AI Risk Manager</div>',
@@ -301,9 +286,6 @@ st.caption(
 st.divider()
 
 
-# ============================================================
-# SIDEBAR
-# ============================================================
 
 st.sidebar.header("⚙️ Risk Controls")
 
@@ -323,9 +305,7 @@ st.sidebar.caption(
 )
 
 
-# ============================================================
-# SCENARIO FILTER
-# ============================================================
+
 
 if "spike_type" in df.columns:
 
@@ -348,9 +328,7 @@ else:
     selected_scenarios = []
 
 
-# ============================================================
-# RISK LEVEL FILTER
-# ============================================================
+
 
 risk_levels = [
     "CRITICAL",
@@ -366,9 +344,7 @@ selected_levels = st.sidebar.multiselect(
 )
 
 
-# ============================================================
 # APPLY FILTERS
-# ============================================================
 
 filtered_df = df.copy()
 
@@ -394,18 +370,14 @@ filtered_df = filtered_df[
 ]
 
 
-# ============================================================
 # CALCULATE PREDICTIONS USING SELECTED THRESHOLD
-# ============================================================
 
 filtered_df["threshold_prediction"] = (
     filtered_df["risk_probability"] >= threshold
 ).astype(int)
 
 
-# ============================================================
 # RISK OVERVIEW
-# ============================================================
 
 st.header("📊 Risk Overview")
 
@@ -473,9 +445,7 @@ with col5:
     )
 
 
-# ============================================================
 # FINANCIAL RISK
-# ============================================================
 
 st.divider()
 
@@ -565,9 +535,8 @@ with c4:
     )
 
 
-# ============================================================
 # RISK DISTRIBUTION
-# ============================================================
+
 
 st.divider()
 
@@ -587,9 +556,7 @@ st.bar_chart(
 )
 
 
-# ============================================================
 # SCENARIO PERFORMANCE
-# ============================================================
 
 st.divider()
 
@@ -659,9 +626,7 @@ if "spike_type" in filtered_df.columns:
     )
 
 
-# ============================================================
 # TRANSACTION INVESTIGATION
-# ============================================================
 
 st.divider()
 
@@ -729,9 +694,7 @@ if "transaction_id" in df.columns:
                 f"Transaction #{selected_transaction}"
             )
 
-            # ------------------------------------------------
             # Risk banner
-            # ------------------------------------------------
 
             if risk_level == "CRITICAL":
 
@@ -775,9 +738,7 @@ if "transaction_id" in df.columns:
 
             st.write("")
 
-            # ------------------------------------------------
             # Basic transaction information
-            # ------------------------------------------------
 
             a1, a2, a3, a4 = st.columns(4)
 
@@ -820,9 +781,7 @@ if "transaction_id" in df.columns:
                 )
 
 
-            # ------------------------------------------------
-            # Behavioral indicators
-            # ------------------------------------------------
+            
 
             st.subheader(
                 "🧠 Behavioral Indicators"
@@ -940,9 +899,7 @@ if "transaction_id" in df.columns:
                 )
 
 
-            # ------------------------------------------------
             # Detailed features
-            # ------------------------------------------------
 
             st.subheader(
                 "📋 Transaction Risk Signals"
@@ -1009,7 +966,6 @@ if "transaction_id" in df.columns:
 
             # ------------------------------------------------
             # Recommended action
-            # ------------------------------------------------
 
             st.subheader(
                 "🤖 AI Recommended Action"
@@ -1052,9 +1008,7 @@ if "transaction_id" in df.columns:
             )
 
 
-# ============================================================
 # TOP RISK TRANSACTIONS
-# ============================================================
 
 st.divider()
 
@@ -1097,9 +1051,7 @@ st.dataframe(
 )
 
 
-# ============================================================
 # FALSE POSITIVE ANALYSIS
-# ============================================================
 
 st.divider()
 
@@ -1161,9 +1113,7 @@ if "is_abuse" in filtered_df.columns:
         )
 
 
-# ============================================================
 # MISSED ABUSE ANALYSIS
-# ============================================================
 
 st.divider()
 
@@ -1226,9 +1176,7 @@ if "is_abuse" in filtered_df.columns:
         )
 
 
-# ============================================================
 # LOW-VOLUME FRAUD
-# ============================================================
 
 st.divider()
 
@@ -1289,9 +1237,7 @@ if "spike_type" in filtered_df.columns:
         )
 
 
-# ============================================================
 # MODEL INFORMATION
-# ============================================================
 
 st.divider()
 
@@ -1327,9 +1273,7 @@ for feature in model_features:
     )
 
 
-# ============================================================
 # FOOTER
-# ============================================================
 
 st.divider()
 
